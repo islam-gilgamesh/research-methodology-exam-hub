@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة التحضير للمذاكرة | خطوات كتابة البحث النموذجي - ȊＳᴸǟₘ ℓᵤⱡẜℑ</title>
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #0e0e10;
+    --surface-hover: #17171a;
+    --border: #26262b;
+    --text: #f4f4f6;
+    --text-muted: #9ca3af;
+    --accent: #e11d48;
+    --accent-soft: rgba(225, 29, 72, 0.14);
+    --success: #10b981;
+    --success-soft: rgba(16, 185, 129, 0.15);
+    --warning: #f59e0b;
+    --warning-soft: rgba(245, 158, 11, 0.15);
+    --info: #3b82f6;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding-bottom: 60px;
+  }
+
+  /* Compact & Responsive Header */
+  header {
+    background: rgba(10, 10, 12, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .top-bar {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand {
+    text-align: right;
+    min-width: 0;
+  }
+
+  .brand h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .signature {
+    font-size: 0.95rem;
+    color: var(--accent);
+    border: 1px dashed var(--accent);
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.8px;
+    user-select: all;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Navigation Tabs - Compact horizontal scroll on mobile */
+  .nav-tabs {
+    max-width: 1100px;
+    margin: 10px auto 0;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 2px;
+  }
+
+  .nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .tab-btn:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 600px) {
+    header {
+      padding: 8px 12px;
+    }
+    .brand h1 {
+      font-size: 0.98rem;
+    }
+    .brand p {
+      display: none;
+    }
+    .signature {
+      font-size: 0.82rem;
+      padding: 2px 8px;
+    }
+    .nav-tabs {
+      margin-top: 8px;
+      gap: 6px;
+    }
+    .tab-btn {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 16px;
+  }
+
+  .section {
+    display: none;
+  }
+
+  .section.active {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards & Summary Styling */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    gap: 8px;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .badge {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .sub-box {
+    background: #070708;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+  }
+
+  .sub-box h4 {
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-size: 0.98rem;
+  }
+
+  ul.styled-list {
+    list-style: none;
+    padding-right: 4px;
+  }
+
+  ul.styled-list li {
+    position: relative;
+    padding-right: 18px;
+    margin-bottom: 8px;
+    color: #e4e4e7;
+    font-size: 0.94rem;
+  }
+
+  ul.styled-list li::before {
+    content: "•";
+    color: var(--accent);
+    font-weight: bold;
+    position: absolute;
+    right: 0;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    border: 1px solid var(--border);
+    padding: 11px;
+    text-align: right;
+  }
+
+  th {
+    background: #141418;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Exam Selector & Simulator */
+  .model-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .model-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: 0.2s;
+  }
+
+  .model-btn:hover {
+    border-color: var(--accent);
+  }
+
+  .model-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .exam-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #121216;
+    border: 1px solid var(--border);
+    padding: 15px 18px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+  }
+
+  .pill-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.83rem;
+    color: var(--text-muted);
+  }
+
+  .q-type-mcq {
+    color: var(--info);
+    background: rgba(59, 130, 246, 0.14);
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .q-type-written {
+    color: var(--warning);
+    background: var(--warning-soft);
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .q-text {
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin-bottom: 13px;
+    color: #fff;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #08080a;
+    border: 1px solid var(--border);
+    padding: 11px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.15s;
+    font-size: 0.94rem;
+  }
+
+  .option-label:hover {
+    border-color: #4b5563;
+  }
+
+  .option-label input[type="radio"] {
+    accent-color: var(--accent);
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+
+  .option-label.correct-ans {
+    border-color: var(--success);
+    background: var(--success-soft);
+  }
+
+  .option-label.wrong-ans {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  textarea.written-input {
+    width: 100%;
+    min-height: 90px;
+    background: #08080a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    padding: 12px;
+    font-size: 0.94rem;
+    resize: vertical;
+  }
+
+  textarea.written-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .model-answer-box {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #0c1612;
+    border: 1px solid var(--success);
+    font-size: 0.91rem;
+    color: #d1fae5;
+  }
+
+  .model-answer-box.show {
+    display: block;
+  }
+
+  .action-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .action-btn:hover {
+    filter: brightness(1.1);
+  }
+
+  .secondary-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .score-banner {
+    display: none;
+    background: linear-gradient(135deg, #141418 0%, #1d1014 100%);
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .score-banner.show {
+    display: block;
+  }
+
+  .flashcard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .flashcard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    cursor: pointer;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .flashcard:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .flashcard .fc-tag {
+    font-size: 0.74rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .flashcard .fc-front {
+    font-weight: 700;
+    font-size: 1.02rem;
+  }
+
+  .flashcard .fc-back {
+    display: none;
+    color: #d1fae5;
+    font-size: 0.93rem;
+  }
+
+  .flashcard.flipped {
+    background: #0d1512;
+    border-color: var(--success);
+  }
+
+  .flashcard.flipped .fc-front {
+    display: none;
+  }
+
+  .flashcard.flipped .fc-back {
+    display: block;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 11px 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 0.96rem;
+    margin-bottom: 18px;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 50px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <div class="brand">
+      <h1>خطوات كتابة البحث النموذجي (مشروع التخرج)</h1>
+      <p> بوابة المراجعة والاختبارات التفاعلية (60% أتمتة + 40% كتابي)</p>
+    </div>
+    <div class="signature" title="Developer Signature">ȊＳᴸǟₘ ℓᵤⱡẜℑ</div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('summary', this)">📚 الملخص الشامل</button>
+    <button class="tab-btn" onclick="switchTab('exams', this)">📝 النماذج الامتحانية (6)</button>
+    <button class="tab-btn" onclick="switchTab('flashcards', this)">⚡ بطاقات الحفظ</button>
+    <button class="tab-btn" onclick="switchTab('checklist', this)">📐 الضوابط والمقارنات</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- SECTION 1: FULL SUMMARY -->
+  <div id="summary" class="section active">
+    <input type="text" class="search-input" id="summarySearch" placeholder="🔍 ابحث داخل الملخص (مثال: الفرضيات، الحدود، العينة، البنط، annotated bibliography...)" onkeyup="filterSummary()">
+
+    <div class="card summary-item">
+      <div class="card-header">
+        <div class="card-title">1. مفهوم مشروع التخرج والهدف منه</div>
+        <span class="badge">ص 2</span>
+      </div>
+      <ul class="styled-list">
+        <li><strong>الهدف الأساسي:</strong> قياس قدرة الطلاب على معالجة مشكلة أو قضية معينة وفقاً للتخصص الجامعي.</li>
+        <li><strong>أمثلة حسب التخصص:</strong>
+          <br>- <em>طلاب الخدمة الاجتماعية:</em> مشاريع تعالج السلبيات المجتمعية أو التربوية أو النفسية.
+          <br>- <em>طلاب كليات الهندسة:</em> مشروعات ذات صبغة تنفيذية أو عملية (مثل تنفيذ اختراع من قِبل طالب أو أكثر).
+        </li>
+        <li><strong>التقييم الأكاديمي:</strong> تُمنح درجات للطلاب بناءً على المشروع، وتُضاف في كثير من الجامعات إلى <strong>المجموع النهائي التراكمي</strong> بسنوات الدراسة.</li>
+      </ul>
+    </div>
+
+    <div class="card summary-item">
+      <div class="card-header">
+        <div class="card-title">2. المراحل الست الرئيسية لكتابة مشروع التخرج</div>
+        <span class="badge">ص 3 - 8</span>
+      </div>
+      <div class="grid-2">
+        <div class="sub-box">
+          <h4>أولاً: اختيار موضوع المشروع (شروطه الستة)</h4>
+          <ul class="styled-list">
+            <li>أن يكون موضوعاً <strong>جديداً ومبتكراً</strong>.</li>
+            <li>أن يكون <strong>مرتبطاً بتخصص الباحث</strong>.</li>
+            <li>أن يكون <strong>أصيلاً وغير منتحل</strong> من أبحاث سابقة، وضمن حدود نسب الاقتباس المقررة.</li>
+            <li><strong>توافر مصادر المعلومات</strong> حول الموضوع.</li>
+            <li>أن يحقق <strong>قيمة على الجانب العلمي أو المجتمعي</strong>.</li>
+            <li>أن يتوافق مع <strong>أخلاقيات البحث العلمي</strong>.</li>
+            <li><em>ملاحظة:</em> قد يكون الموضوع من اختيار الباحث أو يحدده المشرفون وجهات الدراسة.</li>
+          </ul>
+        </div>
+        <div class="sub-box">
+          <h4>ثانياً: خطة البحث العلمي (مقترح البحث)</h4>
+          <ul class="styled-list">
+            <li><strong>التعريف والهدف:</strong> العناصر الأساسية التي يتألف منها البحث، يقدمها الطلاب لتقييم الموضوع أولاً قبل البدء بتنفيذه لضمان الفائدة العلمية وتنظيم عملية التنفيذ مستقبلاً.</li>
+            <li><strong>مكونات خطة البحث:</strong>
+              <br>1. العنوان.
+              <br>2. مقدمة محدودة عن طبيعة المشكلة.
+              <br>3. محددات الدراسة.
+              <br>4. أهمية وأهداف الموضوع.
+              <br>5. المناهج العلمية.
+              <br>6. العينة والأدوات.
+              <br>7. تساؤلات البحث أو الفرضيات.
+              <br>8. توضيح النتائج المتوقعة التي يمكن أن يُسفر عنها الموضوع.
+            </li>
+          </ul>
+        </div>
+        <div class="sub-box">
+          <h4>ثالثاً: تجميع البيانات والمعلومات</h4>
+          <ul class="styled-list">
+            <li><strong>قبل تقديم الخطة:</strong> جمع معلومات <strong>أولية وبسيطة</strong> بهدف كتابة الخطة وتقديمها.</li>
+            <li><strong>بعد الموافقة على الخطة:</strong> جمع المعلومات بصورة <strong>موسعة ووفق نظام منهجي</strong>.</li>
+            <li><strong>طرق الجمع غير المباشرة:</strong> أمهات الكتب (المصادر)، الكتب الشارحة (المراجع)، القواميس اللغوية (لتعريف المصطلحات)، المجلات العلمية المحكمة والدوريات، وشبكة الإنترنت (مع ضرورة تحري المواقع الموثوقة ذات المصداقية).</li>
+          </ul>
+        </div>
+        <div class="sub-box">
+          <h4>رابعاً: اختيار العينة وأدوات البحث</h4>
+          <ul class="styled-list">
+            <li><strong>متى نحتاج العينة؟</strong> ليست حكراً على جميع الطلاب، بل تتوقف على الحاجة لمعلومات <strong>ميدانية (مباشرة)</strong>، وتشيع في <strong>البحوث التنفيذية</strong> التي تعالج إشكالية وتطبق النتائج على أرض الواقع.</li>
+            <li><strong>النشأة التاريخية:</strong> ظهر أسلوب البحث بالعينة منذ <strong>القرن الثامن عشر</strong> مع بدء تطبيق نظرية الاحتمالات الإحصائية.</li>
+            <li><strong>طرق اختيار العينة (المستجيبين):</strong>
+              <br>1. <em>احتمالية:</em> لجميع أفراد الدراسة نفس فرصة الظهور في العينة.
+              <br>2. <em>لا احتمالية (عمدية):</em> يختار الطالب ما يراه مناسباً لإجراء الدراسة.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card summary-item">
+      <div class="card-header">
+        <div class="card-title">3. إجراءات كتابة مشروع التخرج (الهيكل التفصيلي بالترتيب)</div>
+        <span class="badge">ص 9 - 27</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">الجزء / العنصر</th>
+              <th>التفاصيل والضوابط الدقيقة من المحاضرة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. صفحة عنوان البحث</strong></td>
+              <td>تُعد الصفحة <strong>الأولى</strong> في مشروع التخرج وتلي الغلاف مباشرة. يُدوّن فيها: اسم الجامعة والكلية والتخصص في <strong>الجانب العلوي الأيسر</strong>، وفي <strong>منتصف الصفحة</strong> عنوان البحث، يليه اسم الطالب أو الطلاب المنفذين، ثم أسماء الدكاترة المشرفين، وفي النهاية سنة إعداد البحث.</td>
+            </tr>
+            <tr>
+              <td><strong>2. صفحة إهداء البحث</strong></td>
+              <td>تلي صفحة العنوان مباشرة. تتمثل في جمل منظمة يمدح فيها الطالب أفراد الأسرة ممن كان لهم تأثير إيجابي في حياته (الأم، الأب، الأخ، الأخت، الأبناء، الزوجة، الأقارب).</td>
+            </tr>
+            <tr>
+              <td><strong>3. صفحة الشكر والتقدير</strong></td>
+              <td>مشابهة للإهداء، لكن المستهدفين هم: <strong>مجموعة المفحوصين (عينة الدراسة)</strong>، أو <strong>المشرفون</strong> الذين ساعدوا الباحث وأمدوه بمعلومات قيمة، أو <strong>المسؤولون عن المؤسسات</strong> في الأبحاث التي تنصب على جهات معينة.</td>
+            </tr>
+            <tr>
+              <td><strong>4. صفحتا ملخص البحث (Abstract)</strong></td>
+              <td>يُدوّن في صفحتين: <strong>صفحة باللغة العربية وأخرى بالإنجليزية</strong>، ويحتوي على عرض مبسط وموجز لجميع أجزاء البحث.</td>
+            </tr>
+            <tr>
+              <td><strong>5. مقدمة البحث</strong></td>
+              <td>تهيئ القارئ ذهنيًا وتمثل تمهيدًا يستعرض عوام الموضوع، وتتطلب عددًا محدودًا من الصفحات. البعض يفصل بابًا كاملاً ويطلق عليه المقدمة (يستعرض الإطار العام)، وآخرون يضعون مقدمة منفصلة.</td>
+            </tr>
+            <tr>
+              <td><strong>6. إشكالية البحث</strong></td>
+              <td>ضمن جزء الإطار العام: يلخص الطالب المشكلة محل الاهتمام في <strong>عدة جمل وبشكل مختصر</strong> لتعريف القراء بجوانب الإشكالية.</td>
+            </tr>
+            <tr>
+              <td><strong>7. أهمية البحث</strong></td>
+              <td>تُعرّف بأنها <strong>مبررات منطقية للمشكلة</strong>، وتنقسم إلى نوعين:
+                <br>• <strong>أهمية عملية:</strong> استخدام النتائج في معالجة سلبيات محددة بالميدان التنفيذي.
+                <br>• <strong>أهمية نظرية:</strong> الوصول لمعلومات ومعارف وقواعد جديدة لم تُطرح من قبل.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>8. أهداف البحث</strong></td>
+              <td>هي <strong>الغايات والمقاصد</strong> التي يسعى الطالب لبلوغها. شروطها: واضحة، منطقية ومعقولة، يمكن تحقيقها عمليًا. يُترجمها الباحث في مرحلة لاحقة إلى <strong>تساؤلات وفرضيات</strong> ببند مستقل.</td>
+            </tr>
+            <tr>
+              <td><strong>9. حدود الدراسة (4 أقسام)</strong></td>
+              <td>• <strong>الحدود الموضوعية:</strong> يحددها عنوان موضوع مشروع التخرج.
+                <br>• <strong>الحدود البشرية:</strong> القطاع البشري المراد دراسته.
+                <br>• <strong>الحدود المكانية (الجغرافية):</strong> مكان أو أماكن إجراء الدراسة.
+                <br>• <strong>الحدود الزمانية:</strong> الفترة التي يقوم فيها الباحث بالدراسة.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>10. مصطلحات البحث (الإطار المفاهيمي)</strong></td>
+              <td>تختلف المقاصد من المصطلحات وفق رؤية الباحث (مثال: مصطلح التكنولوجيا). <strong>يجب</strong> تعريف المصطلح من <strong>الناحية الإجرائية</strong>، ويُفضّل (حبذا لو زاد) تعريفه من <strong>الناحية اللغوية</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>11. منهج البحث (Method)</strong></td>
+              <td>أسلوب أو طريقة لبلوغ الحقائق المعرفية أو معالجة إشكالية معينة.
+                <br>• <strong>الجذور التاريخية:</strong> أفلاطون (المنهج الجدلي)، سقراط (نماذج التصورات الأرسطية)، أرسطو (مؤصل علم المنطق وواضع أسس المنهج التمثيلي وطرق القياس)، إضافة لعلماء العرب والمسلمين.
+                <br>• <strong>المناهج الحديثة:</strong> التحليلي، الوصفي، الإحصائي، الاستدلالي، دراسة الحالة، الاستقرائي. (يمكن اختيار منهج أو أكثر).
+              </td>
+            </tr>
+            <tr>
+              <td><strong>12. عينة البحث</strong></td>
+              <td>تحديد عدد أفراد العينة، وطريقة الاختيار (احتمالية أم غير احتمالية)، وتحديد نوعيتها (طبقية، جغرافية، منتظمة، بسيطة، مزدوجة...).</td>
+            </tr>
+            <tr>
+              <td><strong>13. أدوات البحث</strong></td>
+              <td>بند محوري يرتبط مباشرة بعينة البحث ويساعد في تحري الحقيقة وجمع البيانات من المبحوثين، مثل: <strong>الاستبيان، بطاقة الملاحظة، الاختبارات</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>14. فرضيات وتساؤلات البحث</strong></td>
+              <td>• <strong>الفرضيات:</strong> خيارات واقتراحات يصوغها الباحث بشكل مؤقت لدراسة مدى صحتها وفق القرائن. تحتوي على متغيرين: <strong>متغير مستقل (السبب)</strong> و<strong>متغير تابع (النتيجة)</strong>، وتُدوّن في شكل <strong>جمل خبرية</strong>.
+                <br>• <strong>التساؤلات:</strong> <strong>صيغ استفهامية</strong> يطرحها الباحث كحل مبدئي ويستهدف الإجابة عنها بصورة مقننة وفق دلائل وشواهد منطقية.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>15. الإطار النظري</strong></td>
+              <td>يتكون من جزأين:
+                <br>1. <strong>الأبواب والفصول:</strong> تقسيم المحتوى لأبواب مرتبة فكريًا، مترابطة، خالية من التكرار والحشو، مع تناسق الفقرات من حيث الحجم.
+                <br>2. <strong>المؤلفات (الدراسات) السابقة:</strong> تلخيص مضمونها في سطور محدودة، طرح أهم نتائجها، ونقدها (توضيح إيجابياتها وسلبياتها). في الدراسات العليا (الدكتوراه) تُقارن بالبحث الحالي. أشهر طرق ترتيبها: <strong>Annotated Bibliography</strong>.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>16. النتائج والتوصيات</strong></td>
+              <td>• <strong>النتائج (الاستنتاجات):</strong> أهم جزء يهتم به المقيّمون؛ يجب أن تتوافق مع المشكلة وترد على التساؤلات أو توضح العلاقة بين متغيرات الفرضيات. ترتبط بالتحليل الإحصائي (تجميع البيانات ← تفريغها وتبويبها ← معادلات الإحصاء مثل: الارتباط، الانحدار، مقاييس النزعة المركزية، مقاييس التشتت، الجداول التكرارية).
+                <br>• <strong>التوصيات (الحلول):</strong> حلول عملية تنفيذية لمشكلة البحث بناءً على النتائج والأسباب المكتشفة.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>17. الخاتمة والمراجع</strong></td>
+              <td>• <strong>الخاتمة:</strong> آخر إجراءات الكتابة، تتضمن ملخصًا عامًا لإجراءات البحث وأهم الاستنتاجات، ويجب أن يُظهر الطالب <strong>تواضعًا</strong> في كتابتها.
+                <br>• <strong>المراجع:</strong> مراعاة لمبدأ <strong>الأمانة العلمية</strong>، وتتضمن جزأين: توثيق في <strong>مضمون البحث</strong>، وتوثيق في <strong>قائمة المراجع</strong> بنهاية البحث.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: EXAMS -->
+  <div id="exams" class="section">
+    <div class="card" style="margin-bottom: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <h3 style="margin-bottom: 4px;">اختر النموذج الامتحاني للمحاكاة</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">كل نموذج يحتوي على 10 أسئلة (6 أسئلة أتمتة [60%] + 4 أسئلة كتابية [40%]) تغطي كامل المقرر بدقة.</p>
+        </div>
+        <button class="secondary-btn" onclick="generateMixedExam()">🎲 توليد نموذج عشوائي مختلط (10 أسئلة)</button>
+      </div>
+      <div class="model-selector" id="modelSelector" style="margin-top: 14px; margin-bottom: 0;"></div>
+    </div>
+
+    <div class="exam-meta">
+      <div>
+        <h3 id="currentModelTitle">النموذج الأول: الأساسيات وخطة البحث والعينة</h3>
+        <span id="currentModelDesc" style="font-size: 0.85rem; color: var(--text-muted);">يركز على أهداف المشروع، شروط الاختيار، خطة البحث، جمع البيانات، والعينات.</span>
+      </div>
+      <div class="pill-group">
+        <span class="pill" style="color: var(--info);">6 أتمتة (60 درجة)</span>
+        <span class="pill" style="color: var(--warning);">4 كتابي (40 درجة)</span>
+      </div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;">
+      <button class="action-btn" onclick="gradeExam()">✅ تصحيح الأتمتة وإظهار الإجابات النموذجية للكتابي</button>
+      <button class="secondary-btn" onclick="resetCurrentExam()">🔄 إعادة ضبط النموذج</button>
+    </div>
+
+    <div class="score-banner" id="scoreBanner">
+      <h2 id="scoreText" style="margin-bottom: 8px;"></h2>
+      <p id="scoreSubtext" style="color: var(--text-muted); font-size: 0.95rem;"></p>
+    </div>
+  </div>
+
+  <!-- SECTION 3: FLASHCARDS -->
+  <div id="flashcards" class="section">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">بطاقات المراجعة السريعة (اضغط على البطاقة لقلبها)</div>
+        <span class="badge">20 بطاقة مركزة</span>
+      </div>
+      <div class="flashcard-grid" id="flashcardGrid"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: CHECKLIST & FORMATTING -->
+  <div id="checklist" class="section">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">الضوابط الشكلية والتنسيقية لمشروع التخرج</div>
+        <span class="badge">ص 27 - هام جداً للامتحان</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>العنصر التنسيقي</th>
+              <th>المواصفة المعتمدة في المحاضرة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>حجم خط العناوين</strong></td>
+              <td>بنط <strong>16 عريض (Bold)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>حجم خط الكتابات النصية العادية</strong></td>
+              <td>بنط <strong>14 عادي (Regular)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>حجم خط الهوامش والحواشي</strong></td>
+              <td>بنط <strong>12</strong></td>
+            </tr>
+            <tr>
+              <td><strong>الخطوط المستخدمة (Fonts)</strong></td>
+              <td>Simplified Arabic • Traditional Arabic • Arial • Times New Roman</td>
+            </tr>
+            <tr>
+              <td><strong>التغليف والتكعيب</strong></td>
+              <td>تختلف من جهة دراسية لأخرى، وبعض الجهات تطلب تغليفاً وتكعيباً بطريقة معينة وألواناً خارجية محددة للغلاف.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">مقارنات ذهبية متوقعة في أسئلة الأتمتة والمقالي</div>
+        <span class="badge">تجميع ذكي</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>وجه المقارنة</th>
+              <th>الطرف الأول</th>
+              <th>الطرف الثاني</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الإهداء vs الشكر والتقدير</strong></td>
+              <td><strong>الإهداء:</strong> لأفراد الأسرة ممن كان لهم تأثير إيجابي (الأم، الأب، الأخ، الأخت، الأبناء، الزوجة).</td>
+              <td><strong>الشكر والتقدير:</strong> لعينة الدراسة (المفحوصين)، المشرفين، ومسؤولي المؤسسات المعنية.</td>
+            </tr>
+            <tr>
+              <td><strong>الأهمية العملية vs الأهمية النظرية</strong></td>
+              <td><strong>العملية:</strong> استخدام النتائج في معالجة سلبيات محددة بالميدان التنفيذي.</td>
+              <td><strong>النظرية:</strong> الوصول لمعلومات ومعارف وقواعد جديدة لم تُطرح من قبل.</td>
+            </tr>
+            <tr>
+              <td><strong>الفرضيات vs التساؤلات</strong></td>
+              <td><strong>الفرضيات:</strong> جمل خبرية مؤقتة تحتوي على متغير مستقل (السبب) ومتغير تابع (النتيجة).</td>
+              <td><strong>التساؤلات:</strong> صيغ استفهامية تطرح كحل مبدئي يُجاب عنها وفق دلائل منطقية.</td>
+            </tr>
+            <tr>
+              <td><strong>جمع البيانات قبل الخطة vs بعدها</strong></td>
+              <td><strong>قبل الخطة:</strong> معلومات أولية وبسيطة بهدف كتابة الخطة وتقديمها.</td>
+              <td><strong>بعد الموافقة:</strong> جمع موسع ووفق نظام منهجي.</td>
+            </tr>
+            <tr>
+              <td><strong>المصادر vs المراجع</strong></td>
+              <td><strong>المصادر:</strong> أمهات الكتب.</td>
+              <td><strong>المراجع:</strong> الكتب الشارحة.</td>
+            </tr>
+            <tr>
+              <td><strong>التعريف الإجرائي vs اللغوي</strong></td>
+              <td><strong>الإجرائي:</strong> واجب (يجب على الطالب تعريف المصطلح من الناحية الإجرائية).</td>
+              <td><strong>اللغوي:</strong> مستحب (حبذا لو زاد الطالب وعرفه لغوياً).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  إعداد : ȊＳᴸǟₘ ℓᵤⱡẜℑ
+</footer>
+
+<script>
+const examModels = [
+  {
+    id: 1,
+    title: "النموذج 1: الأساسيات وخطة البحث والعينة",
+    desc: "يغطي أهداف المشروع، شروط اختيار الموضوع، مقترح البحث، جمع المعلومات، والعينة.",
+    mcqs: [
+      {
+        q: "يتميز مشروع التخرج لطلاب كليات الهندسة عن طلاب الخدمة الاجتماعية بأنه ذو صبغة:",
+        options: [
+          "تربوية ونفسية بحتة",
+          "تنفيذية أو عملية وقد يكون في صورة اختراع",
+          "نظرية تعتمد على القواميس اللغوية فقط",
+          "تاريخية وثائقية غير قابلة للتطبيق"
+        ],
+        correct: 1
+      },
+      {
+        q: "الهدف من جمع البيانات والمعلومات (قبل) تقديم خطة البحث العلمي هو:",
+        options: [
+          "إجراء التحليل الإحصائي واستخراج معامل الارتباط",
+          "كتابة الخطة وتقديمها بمعلومات أولية وبسيطة",
+          "مقارنة النتائج مع رسائل الدكتوراه",
+          "إعداد قائمة المراجع النهائية للبحث"
+        ],
+        correct: 1
+      },
+      {
+        q: "يُطلق مصطلح (المصادر) في طرق جمع المعلومات غير المباشرة على:",
+        options: [
+          "الكتب الشارحة",
+          "أمهات الكتب",
+          "القواميس اللغوية",
+          "بطاقات الملاحظة"
+        ],
+        correct: 1
+      },
+      {
+        q: "ظهر أسلوب البحث بالعينة في الدراسات العلمية منذ:",
+        options: [
+          "القرن السادس عشر",
+          "القرن السابع عشر",
+          "القرن الثامن عشر",
+          "القرن العشرين"
+        ],
+        correct: 2
+      },
+      {
+        q: "الطريقة التي يكون فيها لجميع أفراد مجتمع الدراسة نفس فرصة الظهور في العينة تُسمى:",
+        options: [
+          "العينة العمدية",
+          "العينة اللااحتمالية",
+          "العينة الاحتمالية",
+          "العينة التحليلية"
+        ],
+        correct: 2
+      },
+      {
+        q: "أي مما يلي ليس من شروط اختيار موضوع مشروع التخرج؟",
+        options: [
+          "أن يكون جديداً ومبتكراً ومرتبطاً بالتخصص",
+          "أن يكون أصيلاً وضمن حدود نسب الاقتباس المقررة",
+          "أن يقتصر على دراسة سابقة واحدة دون الحاجة لمصادر إضافية",
+          "أن يتوافق مع أخلاقيات البحث العلمي ويحقق قيمة علمية أو مجتمعية"
+        ],
+        correct: 2
+      }
+    ],
+    written: [
+      {
+        q: "عرّف خطة البحث العلمي (مقترح البحث)، واذكر الهدف منها، وعدد أربعة من مكوناتها الأساسية.",
+        answer: "<strong>التعريف والهدف:</strong> هي العناصر الأساسية التي يتألف منها البحث، يقدمها الطلاب بهدف تقييم الموضوع أولاً قبل البدء في تنفيذه ضماناً لتحقيق الفائدة العلمية المرجوة، كما تنظم عملية تنفيذ البحث مستقبلاً.<br><strong>أبرز مكوناتها:</strong> العنوان، مقدمة محدودة عن طبيعة المشكلة، محددات الدراسة، أهمية وأهداف الموضوع، المناهج العلمية، العينة والأدوات، تساؤلات البحث أو الفرضيات، وتوضيح النتائج المتوقعة."
+      },
+      {
+        q: "قارن بين جمع البيانات والمعلومات قبل تقديم خطة البحث وبعد الحصول على الموافقة عليها.",
+        answer: "• <strong>قبل تقديم الخطة:</strong> يجمع الباحث معلومات أولية وبشكل بسيط، والهدف منها كتابة الخطة وتقديمها.<br>• <strong>بعد الحصول على الموافقة:</strong> يبدأ الطالب في جمع البيانات والمعلومات بصورة موسعة ووفقاً لنظام منهجي."
+      },
+      {
+        q: "متى يحتاج الباحث إلى اختيار عينة لبحثه؟ وما الفرق بين العينة الاحتمالية والعينة اللااحتمالية؟",
+        answer: "• <strong>الحاجة للعينة:</strong> ليست حكراً على جميع الطلاب، بل تتوقف على مدى حاجة الطالب لمعلومات ميدانية (مباشرة)، وتشيع في البحوث التنفيذية التي تحتاج لمعالجة إشكالية وتطبيق النتائج على أرض الواقع.<br>• <strong>الاحتمالية:</strong> يكون لجميع أفراد الدراسة نفس فرصة الظهور في العينة.<br>• <strong>اللااحتمالية (العمدية):</strong> يختار الطالب من يراه مناسباً لإجراء الدراسة."
+      },
+      {
+        q: "اذكر أربعة من الشروط الواجب مراعاتها عند اختيار موضوع مشروع التخرج.",
+        answer: "1. أن يكون موضوعاً جديداً ومبتكراً.<br>2. أن يكون مرتبطاً بتخصص الباحث.<br>3. أن يكون أصيلاً وغير منتحل من أبحاث سابقة، وفي حدود نسب الاقتباس المقررة.<br>4. توافر مصادر المعلومات حول الموضوع (إضافة لتحقيق قيمة علمية أو مجتمعية والتوافق مع أخلاقيات البحث العلمي)."
+      }
+    ]
+  },
+  {
+    id: 2,
+    title: "النموذج 2: الصفحات التمهيدية والإطار العام",
+    desc: "يركز على صفحة العنوان، الإهداء، الشكر، الملخص، المقدمة، الإشكالية، والأهمية.",
+    mcqs: [
+      {
+        q: "في صفحة عنوان البحث، يُدوّن اسم الجامعة والكلية والتخصص في:",
+        options: [
+          "منتصف الصفحة",
+          "الجانب العلوي الأيمن",
+          "الجانب العلوي الأيسر",
+          "أسفل الصفحة بعد سنة الإعداد"
+        ],
+        correct: 2
+      },
+      {
+        q: "تُعد صفحة عنوان البحث الصفحة رقم ........ في مشروع التخرج وتلي الغلاف مباشرة:",
+        options: [
+          "الأولى",
+          "الثانية",
+          "الثالثة",
+          "الرابعة"
+        ],
+        correct: 0
+      },
+      {
+        q: "الفئة المستهدفة في (صفحة الشكر والتقدير) هي:",
+        options: [
+          "الأم والأب والأخوة والأقارب",
+          "عينة الدراسة (المفحوصين) والمشرفون ومسؤولو المؤسسات",
+          "مؤلفو المراجع الأجنبية فقط",
+          "زملاء الدراسة غير المشاركين"
+        ],
+        correct: 1
+      },
+      {
+        q: "يُدوّن ملخص البحث (Abstract) في:",
+        options: [
+          "صفحة واحدة باللغة العربية فقط",
+          "صفحتين: إحداهما باللغة العربية والأخرى بالإنجليزية",
+          "ثلاث صفحات في نهاية البحث بعد المراجع",
+          "صفحة واحدة باللغة الإنجليزية فقط"
+        ],
+        correct: 1
+      },
+      {
+        q: "تُعرف (أهمية البحث) بأنها:",
+        options: [
+          "الغايات والمقاصد التي يسعى الطالب لبلوغها",
+          "مبررات منطقية للمشكلة",
+          "صيغ استفهامية يطرحها الباحث كحل مبدئي",
+          "القرائن والأرقام المستخرجة من التحليل الإحصائي"
+        ],
+        correct: 1
+      },
+      {
+        q: "الوصول لمعلومات ومعارف وقواعد جديدة لم تُطرح من قبل يُعبر عن:",
+        options: [
+          "الأهمية العملية",
+          "الأهمية النظرية",
+          "الحدود الموضوعية",
+          "توصيات البحث"
+        ],
+        correct: 1
+      }
+    ],
+    written: [
+      {
+        q: "اشرح الترتيب الدقيق للبيانات التي تُدوّن في صفحة عنوان البحث وموقع كل منها.",
+        answer: "تُعد الصفحة الأولى وتلي الغلاف مباشرة، وتُرتب بياناتها كالتالي:<br>1. <strong>في الجانب العلوي الأيسر:</strong> اسم الجامعة، والكلية، والتخصص.<br>2. <strong>في منتصف الصفحة:</strong> عنوان البحث.<br>3. <strong>يليه:</strong> اسم الطالب أو الطلاب المنفذين.<br>4. <strong>يتبع ذلك:</strong> أسماء الدكاترة المشرفين على البحث.<br>5. <strong>في النهاية:</strong> سنة إعداد البحث."
+      },
+      {
+        q: "ميّز بين (صفحة إهداء البحث) و(صفحة الشكر والتقدير) من حيث الموقع والفئة المستهدفة.",
+        answer: "• <strong>صفحة الإهداء:</strong> تلي صفحة العنوان مباشرة، وتُوجّه لأفراد الأسرة ممن كان لهم تأثير إيجابي في حياة الطالب (الأم، الأب، الأخ، الأخت، الأبناء، الزوجة، الأقارب).<br>• <strong>صفحة الشكر والتقدير:</strong> تلي الإهداء، وتُوجّه لمجموعة المفحوصين (عينة الدراسة)، أو المشرفين الذين أمدوا الباحث بمعلومات قيمة، أو المسؤولين عن المؤسسات التي انصب عليها البحث."
+      },
+      {
+        q: "قارن بين الأهمية العملية والأهمية النظرية لمشروع التخرج.",
+        answer: "• <strong>الأهمية العملية:</strong> تعني استخدام نتائج البحث في معالجة سلبيات محددة بالميدان التنفيذي.<br>• <strong>الأهمية النظرية:</strong> تتمثل في الوصول إلى معلومات ومعارف وقواعد جديدة لم تُطرح من قبل."
+      },
+      {
+        q: "ما المقصود بكل من (إشكالية البحث) و(أهداف البحث) وكيف ترتبط الأهداف بالفرضيات؟",
+        answer: "• <strong>إشكالية البحث:</strong> تلخيص المشكلة محل الاهتمام في عدة جمل وبشكل مختصر لتعريف القراء بجوانب الإشكالية.<br>• <strong>أهداف البحث:</strong> الغايات والمقاصد التي يسعى الطالب لبلوغها، ويجب أن تكون واضحة ومنطقية وقابلة للتحقق عملياً.<br>• <strong>الارتباط بالفرضيات:</strong> يقوم الباحث في مرحلة لاحقة بترجمة هذه الأهداف إلى تساؤلات وفرضيات في بند مستقل."
+      }
+    ]
+  },
+  {
+    id: 3,
+    title: "النموذج 3: الحدود والمصطلحات والمناهج العلمية",
+    desc: "يركز على أقسام الحدود الأربعة، تعريف المصطلحات، وجذور وأنواع المناهج العلمية.",
+    mcqs: [
+      {
+        q: "الحدود التي يُحددها عنوان موضوع مشروع التخرج هي:",
+        options: [
+          "الحدود البشرية",
+          "الحدود المكانية",
+          "الحدود الموضوعية",
+          "الحدود الزمانية"
+        ],
+        correct: 2
+      },
+      {
+        q: "يُطلق على الحدود المكانية للبحث أيضاً اسم:",
+        options: [
+          "الحدود الموضوعية",
+          "الحدود الجغرافية",
+          "الحدود الإجرائية",
+          "الحدود البشرية"
+        ],
+        correct: 1
+      },
+      {
+        q: "عند تعريف مصطلحات البحث (الإطار المفاهيمي)، يجب على الطالب تعريف المصطلح من الناحية:",
+        options: [
+          "اللغوية فقط",
+          "الإجرائية (ويُفضل زيادتها باللغوية)",
+          "التاريخية فقط",
+          "الإحصائية"
+        ],
+        correct: 1
+      },
+      {
+        q: "الفيلسوف الذي يُعد مؤصل علم المنطق وواضع أسس المنهج التمثيلي وطرق القياس هو:",
+        options: [
+          "أفلاطون",
+          "سقراط",
+          "أرسطو",
+          "ديكارت"
+        ],
+        correct: 2
+      },
+      {
+        q: "ارتبط اسم الفيلسوف (أفلاطون) في نشأة المناهج العلمية بـ:",
+        options: [
+          "المنهج الجدلي",
+          "نماذج التصورات الأرسطية",
+          "المنهج الإحصائي",
+          "منهج دراسة الحالة"
+        ],
+        correct: 0
+      },
+      {
+        q: "بخصوص استخدام المناهج العلمية في مشروع التخرج، فإنه يحق للطالب:",
+        options: [
+          "استخدام منهج واحد فقط في جميع التخصصات",
+          "اختيار منهج واحد أو أكثر وفقاً لنوعية البحث",
+          "الاستغناء عن المنهج العلمي في البحوث التطبيقية",
+          "استخدام المنهج الجدلي حصراً"
+        ],
+        correct: 1
+      }
+    ],
+    written: [
+      {
+        q: "تنقسم حدود الدراسة إلى أربعة أقسام، اذكرها مع شرح موجز لكل قسم.",
+        answer: "1. <strong>الحدود الموضوعية:</strong> ويحددها عنوان موضوع مشروع التخرج.<br>2. <strong>الحدود البشرية:</strong> وتتمثل في القطاع البشري المراد دراسته.<br>3. <strong>الحدود المكانية (الجغرافية):</strong> وتتمثل في مكان أو أماكن إجراء الدراسة.<br>4. <strong>الحدود الزمانية:</strong> ويُعبّر عنها بالفترة الزمنية التي يقوم فيها الباحث بالدراسة."
+      },
+      {
+        q: "ما الاسم الآخر لجزء (مصطلحات البحث)؟ وما القاعدة الواجب اتباعها عند تعريف المصطلح؟",
+        answer: "• يُطلق عليه أيضاً اسم <strong>الإطار المفاهيمي</strong>.<br>• <strong>القاعدة:</strong> يجب على الطالب تعريف المصطلح والمقصد منه من <strong>الناحية الإجرائية</strong>، ويُستحب (حبذا لو زاد الطالب على ذلك) أن يُعرّفه من <strong>الناحية اللغوية</strong> أيضاً."
+      },
+      {
+        q: "عرّف المنهج العلمي (Method)، واذكر دور الفلاسفة القدماء (أفلاطون، سقراط، أرسطو) في تأسيسه.",
+        answer: "• <strong>التعريف:</strong> هو أسلوب أو طريقة تُستخدم لبلوغ الحقائق المعرفية، أو لمعالجة إشكالية معينة.<br>• <strong>دور الفلاسفة:</strong> أفلاطون صاحب المنهج الجدلي، وسقراط صاحب نماذج التصورات الأرسطية، وأرسطو المؤصل لعلم المنطق وواضع أسس المنهج التمثيلي وطرق القياس (إضافة إلى إسهامات علماء العرب والمسلمين)."
+      },
+      {
+        q: "عدد خمسة من أبرز المناهج العلمية الحديثة المستخدمة في كتابة مشاريع التخرج.",
+        answer: "1. المنهج التحليلي.<br>2. المنهج الوصفي.<br>3. المنهج الإحصائي.<br>4. المنهج الاستدلالي.<br>5. منهج دراسة الحالة (وكذلك المنهج الاستقرائي)."
+      }
+    ]
+  },
+  {
+    id: 4,
+    title: "النموذج 4: العينة والأدوات والفرضيات والتساؤلات",
+    desc: "يركز على أنواع العينات، أدوات البحث، المتغير المستقل والتابع، وصياغة الفرضيات والتساؤلات.",
+    mcqs: [
+      {
+        q: "أي من الأنواع التالية يُعد من أنواع عينات البحث المذكورة في المحاضرة؟",
+        options: [
+          "العينة الطبقية والمنتظمة والبسيطة والمزدوجة",
+          "العينة الإجرائية واللغوية",
+          "العينة الاستدلالية والجدلية",
+          "العينة التراكمية والمرجعية"
+        ],
+        correct: 0
+      },
+      {
+        q: "ترتبط (أدوات البحث) بشكل مباشر بـ:",
+        options: [
+          "صفحة الإهداء",
+          "عينة البحث",
+          "الحدود الزمانية",
+          "حجم خط العناوين"
+        ],
+        correct: 1
+      },
+      {
+        q: "تُدوّن فرضيات البحث دائماً في شكل:",
+        options: [
+          "صيغ استفهامية",
+          "جمل خبرية",
+          "توصيات تنفيذية",
+          "جداول تكرارية"
+        ],
+        correct: 1
+      },
+      {
+        q: "في فرضيات البحث، يُسمى المتغير الذي يُمثل (السبب) بـ:",
+        options: [
+          "المتغير التابع",
+          "المتغير المستقل",
+          "المتغير الإجرائي",
+          "المتغير الدخيل"
+        ],
+        correct: 1
+      },
+      {
+        q: "الصيغ الاستفهامية التي يطرحها الباحث كحل مبدئي ويستهدف الإجابة عنها وفق دلائل منطقية تُسمى:",
+        options: [
+          "الفرضيات",
+          "تساؤلات البحث",
+          "أهداف البحث",
+          "حدود الدراسة"
+        ],
+        correct: 1
+      },
+      {
+        q: "أي مما يلي يُعد من أمثلة أدوات البحث المستخدمة للحصول على البيانات من المبحوثين؟",
+        options: [
+          "الاستبيان وبطاقة الملاحظة والاختبارات",
+          "القواميس اللغوية وأمهات الكتب",
+          "مقاييس التشتت ومعامل الانحدار",
+          "التغليف والتكعيب"
+        ],
+        correct: 0
+      }
+    ],
+    written: [
+      {
+        q: "ما الذي يجب على الطالب توضيحه في بند (عينة البحث) داخل مشروع التخرج؟",
+        answer: "يجب أن يحدد الطالب في هذا الجزء:<br>1. عدد أفراد عينة البحث.<br>2. كيفية الاختيار: هل تمت بطريقة احتمالية أم غير احتمالية؟<br>3. تحديد نوعية العينة (مثل: عينة طبقية، جغرافية، منتظمة، بسيطة، مزدوجة... إلخ)."
+      },
+      {
+        q: "عرّف أدوات البحث، وبيّن أهميتها، واذكر ثلاثة أمثلة عليها.",
+        answer: "• <strong>التعريف والأهمية:</strong> هي أحد البنود المحورية في مشروع التخرج وترتبط مباشرة بعينة البحث، وتساعد الباحث في تحري الحقيقة والحصول على المعلومات والبيانات من المبحوثين.<br>• <strong>أمثلة:</strong> الاستبيان، بطاقة الملاحظة، الاختبارات."
+      },
+      {
+        q: "قارن بين (فرضيات البحث) و(تساؤلات البحث) من حيث التعريف وصيغة الكتابة.",
+        answer: "• <strong>الفرضيات:</strong> خيارات واقتراحات يصوغها الباحث بشكل مؤقت لدراسة مدى صحتها وفق القرائن، وتحتوي على متغيرين: مستقل (السبب) وتابع (النتيجة)، وتُدوّن في شكل <strong>جمل خبرية</strong>.<br>• <strong>التساؤلات:</strong> <strong>صيغ استفهامية</strong> يطرحها الباحث كحل مبدئي، ويستهدف الإجابة عنها بصورة مقننة وفق دلائل وشواهد منطقية."
+      },
+      {
+        q: "اشرح مكونات الفرضية العلمية مع توضيح دور كل متغير فيها.",
+        answer: "تتكون الفرضية من متغيرين رئيسيين:<br>1. <strong>المتغير المستقل:</strong> وهو المتغير الذي يُمثل <strong>السبب</strong> أو المؤثر.<br>2. <strong>المتغير التابع:</strong> وهو المتغير الذي يُمثل <strong>النتيجة</strong> أو الأثر الناتج عن المتغير المستقل."
+      }
+    ]
+  },
+  {
+    id: 5,
+    title: "النموذج 5: الإطار النظري والدراسات السابقة والنتائج",
+    desc: "يركز على الأبواب والفصول، المؤلفات السابقة، التحليل الإحصائي، والنتائج والتوصيات.",
+    mcqs: [
+      {
+        q: "من شروط تقسيم الإطار النظري إلى أبواب وفصول:",
+        options: [
+          "التكرار والحشو لإطالة عدد الصفحات",
+          "الترابط والخلو من التكرار والحشو وتناسق حجم الفقرات",
+          "عدم الحاجة لترتيب الأفكار",
+          "الاستغناء عن الدراسات السابقة"
+        ],
+        correct: 1
+      },
+      {
+        q: "الأسلوب المنهجي الشائع في ترتيب الدراسات (المؤلفات) السابقة يُسمى:",
+        options: [
+          "Annotated Bibliography",
+          "Abstract Summary",
+          "Methodological Sampling",
+          "Statistical Regression"
+        ],
+        correct: 0
+      },
+      {
+        q: "تخصيص جزء في نهاية الإطار النظري للمقارنة بين بحث الباحث وما تناولته الدراسات السابقة هي طريقة متبعة خاصة في:",
+        options: [
+          "بحوث المرحلة الثانوية",
+          "بحوث الدراسات العليا وخاصة الدكتوراه",
+          "صفحة الشكر والتقدير",
+          "خطة البحث الأولية فقط"
+        ],
+        correct: 1
+      },
+      {
+        q: "الجزء الذي يهتم به مُقيّمو الأبحاث أكثر من غيره من الجزئيات هو:",
+        options: [
+          "صفحة الإهداء",
+          "النتائج (الاستنتاجات)",
+          "القواميس اللغوية",
+          "لون الغلاف الخارجي"
+        ],
+        correct: 1
+      },
+      {
+        q: "أي من المعادلات الإحصائية التالية تُستخدم في مرحلة استخراج النتائج؟",
+        options: [
+          "الارتباط والانحدار ومقاييس النزعة المركزية ومقاييس التشتت",
+          "معادلات الاقتباس اللغوي",
+          "معادلات التغليف والتكعيب",
+          "صيغ الاستفهام المبدئية"
+        ],
+        correct: 0
+      },
+      {
+        q: "تُعبّر (التوصيات) في مشروع التخرج عن:",
+        options: [
+          "ملخص الدراسات السابقة",
+          "حلول عملية تنفيذية لمشكلة البحث",
+          "توثيق المراجع في المتن",
+          "تعريف المصطلحات إجرائياً"
+        ],
+        correct: 1
+      }
+    ],
+    written: [
+      {
+        q: "ما الخطوات الثلاث التي يقوم بها الطالب عند التعامل مع (المؤلفات / الدراسات السابقة)؟",
+        answer: "1. البحث عن الدراسات التي لها علاقة بالبحث وتلخيص مضمونها في سطور محدودة.<br>2. طرح أهم نتائجها.<br>3. نقدها؛ بمعنى توضيح إيجابياتها وسلبياتها."
+      },
+      {
+        q: "تتطلب عملية التحليل الإحصائي للبيانات مراحل متسلسلة للوصول للنتائج، اذكرها مع أمثلة على المعادلات المستخدمة.",
+        answer: "• <strong>المراحل:</strong><br>1. تجميع الباحث للبيانات من عينة الدراسة.<br>2. تفريغ النتائج وتبويبها.<br>3. استخدام معادلات الإحصاء المتعددة.<br>• <strong>أمثلة المعادلات:</strong> الارتباط، الانحدار، مقاييس النزعة المركزية، مقاييس التشتت، والجداول التكرارية."
+      },
+      {
+        q: "ما الشروط الواجب توافرها في (نتائج البحث / الاستنتاجات)؟",
+        answer: "1. أن تتوافق مع ما طرحه الباحث من مشكلة.<br>2. أن ترد على الأسئلة المُصاغة في جزء إطار الدراسة العامة.<br>3. أو توضح طبيعة العلاقة بين المتغيرات البحثية التي تتضمنها فرضيات الدراسة.<br>4. أن تتضمن شرحاً مفصلاً للقرائن والأرقام."
+      },
+      {
+        q: "وضح المقصود بـ (التوصيات) مع ذكر المثال التطبيقي الوارد في المحاضرة.",
+        answer: "• <strong>المقصود:</strong> تُعبّر التوصيات عن حلول عملية لمشكلة البحث.<br>• <strong>المثال:</strong> في حالة قيام الطالب بدراسة مشكلة ضعف التحصيل الدراسي عند طلاب الثانوية العامة؛ فإنه بعد تفصيل نتائج البحث والتعرف على الأسباب، يوضح طريقة المعالجة التنفيذية لهذه المشكلة."
+      }
+    ]
+  },
+  {
+    id: 6,
+    title: "النموذج 6: الخاتمة والمراجع والضوابط الشكلية (شامل)",
+    desc: "يركز على الخاتمة، التوثيق والأمانة العلمية، وأحجام وأنواع الخطوط والضوابط الشكلية.",
+    mcqs: [
+      {
+        q: "من الصفات الأخلاقية والأسلوبية التي ينبغي أن يُظهرها الطالب عند كتابة (الخاتمة):",
+        options: [
+          "التفاخر والمبالغة",
+          "التواضع في طريقة الكتابة",
+          "الغموض والإطالة",
+          "تجاهل الاستنتاجات"
+        ],
+        correct: 1
+      },
+      {
+        q: "يأتي توثيق المراجع في مشروع التخرج مراعاةً لمبدأ:",
+        options: [
+          "الاحتمالات الإحصائية",
+          "الأمانة العلمية",
+          "الحدود الجغرافية",
+          "التحليل الاستقرائي"
+        ],
+        correct: 1
+      },
+      {
+        q: "تتضمن عملية توثيق المراجع في مشروع التخرج جزءين هما:",
+        options: [
+          "توثيق باللغة العربية وتوثيق بالإنجليزية",
+          "توثيق في مضمون البحث وتوثيق في قائمة المراجع بنهاية البحث",
+          "توثيق في صفحة العنوان وتوثيق في الإهداء",
+          "توثيق نظري وتوثيق إحصائي"
+        ],
+        correct: 1
+      },
+      {
+        q: "وفق الضوابط الشكلية، تُكتب العناوين في مشروع التخرج ببنط:",
+        options: [
+          "12 عادي",
+          "14 عريض",
+          "16 عريض",
+          "18 مائل"
+        ],
+        correct: 2
+      },
+      {
+        q: "وفق الضوابط الشكلية، يُكتب النص العادي ببنط .......، بينما تُكتب الهوامش والحواشي ببنط .......:",
+        options: [
+          "14 عادي / 12",
+          "16 عادي / 14",
+          "12 عادي / 10",
+          "14 عريض / 12 عريض"
+        ],
+        correct: 0
+      },
+      {
+        q: "أي من الخطوط التالية ليس من الخطوط الأربعة المذكورة في الضوابط الشكلية؟",
+        options: [
+          "Simplified Arabic",
+          "Traditional Arabic",
+          "Times New Roman & Arial",
+          "Comic Sans MS"
+        ],
+        correct: 3
+      }
+    ],
+    written: [
+      {
+        q: "ما هي (الخاتمة)؟ وما محتوياتها؟ وما السمة التي يجب أن يتحلى بها الطالب أثناء كتابتها؟",
+        answer: "• <strong>موقعها:</strong> هي آخر إجراءات كتابة مشروع التخرج.<br>• <strong>محتوياتها:</strong> تتضمن ملخصاً عاماً لإجراءات البحث مع توضيح أهم الاستنتاجات.<br>• <strong>السمة المطلوبة:</strong> ينبغي أن يُظهر الطالب <strong>تواضعاً</strong> في طريقة كتابة ذلك الجزء."
+      },
+      {
+        q: "تحدث عن أهمية توثيق المراجع في مشروع التخرج، واذكر جزأي عملية التوثيق.",
+        answer: "• <strong>الأهمية:</strong> يُعد من أهم الإجراءات في مشروع التخرج، وذلك مراعاةً لمبدأ <strong>الأمانة العلمية</strong>.<br>• <strong>جزآ التوثيق:</strong><br>1. توثيق في <strong>مضمون البحث</strong> (المتن).<br>2. توثيق في <strong>قائمة المراجع</strong> بانتهاء إجراءات البحث."
+      },
+      {
+        q: "اذكر بالتفصيل الضوابط الشكلية المتعلقة بأحجام الخطوط وأنواعها في مشروع التخرج.",
+        answer: "• <strong>أحجام الخطوط:</strong><br>- العناوين: بنط <strong>16 عريض</strong>.<br>- الكتابات النصية العادية: بنط <strong>14 عادي</strong>.<br>- الهوامش والحواشي: بنط <strong>12</strong>.<br>• <strong>أنواع الخطوط المستخدمة:</strong> Simplified Arabic، Traditional Arabic، Arial، Times New Roman."
+      },
+      {
+        q: "لخّص المراحل الست الرئيسية لكتابة مشروع التخرج بالترتيب المنهجي الوارد في المحاضرة.",
+        answer: "1. اختيار موضوع المشروع.<br>2. خطة البحث العلمي (مقترح البحث).<br>3. تجميع البيانات والمعلومات.<br>4. اختيار العينة وأدوات البحث.<br>5. إجراءات كتابة مشروع التخرج.<br>6. الضوابط الشكلية في مشروع التخرج."
+      }
+    ]
+  }
+];
+
+const flashcardsData = [
+  { tag: "أحجام الخطوط", front: "ما حجم خط العناوين، النص العادي، والهوامش؟", back: "العناوين: 16 عريض | النص العادي: 14 عادي | الهوامش والحواشي: 12" },
+  { tag: "أنواع الخطوط", front: "ما الخطوط الأربعة المعتمدة في الضوابط الشكلية؟", back: "Simplified Arabic, Traditional Arabic, Arial, Times New Roman" },
+  { tag: "صفحة العنوان", front: "أين يُكتب اسم الجامعة والكلية والتخصص في صفحة العنوان؟", back: "في الجانب العلوي الأيسر (بينما العنوان في منتصف الصفحة)." },
+  { tag: "الإهداء vs الشكر", front: "ما الفرق بين صفحة الإهداء وصفحة الشكر والتقدير؟", back: "الإهداء لأفراد الأسرة؛ الشكر لعينة الدراسة (المفحوصين) والمشرفين ومسؤولي المؤسسات." },
+  { tag: "ملخص البحث", front: "بكم لغة وكم صفحة يُكتب ملخص البحث (Abstract)؟", back: "في صفحتين: صفحة باللغة العربية وأخرى باللغة الإنجليزية." },
+  { tag: "أهمية البحث", front: "ما الفرق بين الأهمية العملية والأهمية النظرية؟", back: "العملية: معالجة سلبيات بالميدان التنفيذي | النظرية: الوصول لمعارف وقواعد جديدة." },
+  { tag: "حدود الدراسة", front: "اذكر أقسام حدود الدراسة الأربعة", back: "الموضوعية (العنوان)، البشرية، المكانية (الجغرافية)، والزمانية." },
+  { tag: "المصطلحات", front: "ما الاسم الآخر لمصطلحات البحث؟ وكيف تُعرّف؟", back: "الإطار المفاهيمي؛ يجب تعريفها إجرائياً ويُفضل تعريفها لغوياً." },
+  { tag: "الفلاسفة والمناهج", front: "بماذا اشتهر كل من: أفلاطون، سقراط، أرسطو؟", back: "أفلاطون: المنهج الجدلي | سقراط: التصورات الأرسطية | أرسطو: المنطق والمنهج التمثيلي والقياس." },
+  { tag: "الفرضيات", front: "ما صيغة كتابة الفرضيات وما متغيراتها؟", back: "تُكتب كجمل خبرية مؤقتة؛ وتضم متغير مستقل (السبب) ومتغير تابع (النتيجة)." },
+  { tag: "التساؤلات", front: "كيف تُصاغ تساؤلات البحث؟", back: "في شكل صيغ استفهامية تطرح كحل مبدئي يُجاب عنها وفق دلائل منطقية." },
+  { tag: "الدراسات السابقة", front: "ما الطريقة الأشهر لترتيب الدراسات السابقة؟", back: "طريقة Annotated Bibliography (وتُلخّص وتُطرح نتائجها وتُنتقد إيجاباً وسلباً)." },
+  { tag: "العينة", front: "متى ظهر أسلوب البحث بالعينة؟ وما نوعا اختيارها؟", back: "منذ القرن الثامن عشر؛ وتُختار بصورة احتمالية أو لا احتمالية (عمدية)." },
+  { tag: "أدوات البحث", front: "اذكر 3 أمثلة على أدوات البحث المرتبطة بالعينة", back: "الاستبيان، بطاقة الملاحظة، الاختبارات." },
+  { tag: "المصادر والمراجع", front: "ما الفرق بين المصادر والمراجع في جمع المعلومات؟", back: "المصادر هي أمهات الكتب؛ أما المراجع فهي الكتب الشارحة." },
+  { tag: "التحليل الإحصائي", front: "اذكر 4 معادلات إحصائية تُستخدم في النتائج", back: "الارتباط، الانحدار، مقاييس النزعة المركزية، مقاييس التشتت، الجداول التكرارية." },
+  { tag: "التوصيات", front: "ماذا تُمثل التوصيات في مشروع التخرج؟", back: "حلول عملية تنفيذية لمشكلة البحث بناءً على النتائج والأسباب." },
+  { tag: "الخاتمة", front: "ما السمة الأسلوبية المطلوبة في كتابة الخاتمة؟", back: "التواضع في طريقة الكتابة، مع عرض ملخص عام للإجراءات وأهم الاستنتاجات." },
+  { tag: "المراجع", front: "ما المبدأ الذي يُحقق توثيق المراجع؟ وأين يقع؟", back: "مبدأ الأمانة العلمية؛ ويقع في موضعين: في مضمون البحث، وفي قائمة المراجع بالنهاية." },
+  { tag: "التخصصات", front: "بماذا يتميز مشروع الهندسة عن الخدمة الاجتماعية؟", back: "الهندسة: صبغة تنفيذية أو عملية (كاختراع) | الخدمة الاجتماعية: معالجة سلبيات مجتمعية أو تربوية أو نفسية." }
+];
+
+let currentModel = examModels[0];
+
+function init() {
+  const selector = document.getElementById('modelSelector');
+  examModels.forEach((m, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'model-btn' + (idx === 0 ? ' active' : '');
+    btn.innerText = `نموذج ${m.id}`;
+    btn.onclick = () => selectModel(m.id, btn);
+    selector.appendChild(btn);
+  });
+
+  renderExam(currentModel);
+  renderFlashcards();
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectModel(id, btn) {
+  document.querySelectorAll('.model-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentModel = examModels.find(m => m.id === id);
+  renderExam(currentModel);
+}
+
+function generateMixedExam() {
+  document.querySelectorAll('.model-btn').forEach(b => b.classList.remove('active'));
+  let allMcqs = [];
+  let allWritten = [];
+  examModels.forEach(m => {
+    allMcqs.push(...m.mcqs);
+    allWritten.push(...m.written);
+  });
+  allMcqs.sort(() => Math.random() - 0.5);
+  allWritten.sort(() => Math.random() - 0.5);
+
+  currentModel = {
+    id: 'random',
+    title: "نموذج عشوائي شامل (محاكاة الامتحان النهائي)",
+    desc: "6 أسئلة أتمتة (60%) + 4 أسئلة كتابية (40%) منتقاة عشوائياً من جميع المحاور.",
+    mcqs: allMcqs.slice(0, 6),
+    written: allWritten.slice(0, 4)
+  };
+  renderExam(currentModel);
+}
+
+function renderExam(model) {
+  document.getElementById('currentModelTitle').innerText = model.title;
+  document.getElementById('currentModelDesc').innerText = model.desc;
+  document.getElementById('scoreBanner').classList.remove('show');
+
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = '';
+
+  // Render 6 MCQs (60%)
+  model.mcqs.forEach((item, index) => {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'question-card';
+    qDiv.innerHTML = `
+      <div class="q-header">
+        <span>السؤال ${index + 1} من 10</span>
+        <span class="q-type-mcq">أتمتة (10 درجات)</span>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div class="options-list" id="mcq-group-${index}">
+        ${item.options.map((opt, optIdx) => `
+          <label class="option-label" id="opt-${index}-${optIdx}">
+            <input type="radio" name="mcq-${index}" value="${optIdx}">
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(qDiv);
+  });
+
+  // Render 4 Written (40%)
+  model.written.forEach((item, index) => {
+    const qNum = index + 7;
+    const qDiv = document.createElement('div');
+    qDiv.className = 'question-card';
+    qDiv.innerHTML = `
+      <div class="q-header">
+        <span>السؤال ${qNum} من 10</span>
+        <span class="q-type-written">سؤال كتابي / مقالي (10 درجات)</span>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <textarea class="written-input" placeholder="اكتب إجابتك هنا للمقارنة مع الإجابة النموذجية بعد التصحيح..."></textarea>
+      <div class="model-answer-box" id="written-ans-${index}">
+        <strong>💡 الإجابة النموذجية المعتمدة من المحاضرة:</strong><br>
+        ${item.answer}
+      </div>
+    `;
+    container.appendChild(qDiv);
+  });
+}
+
+function gradeExam() {
+  let mcqScore = 0;
+  currentModel.mcqs.forEach((item, index) => {
+    const selected = document.querySelector(`input[name="mcq-${index}"]:checked`);
+    const correctLabel = document.getElementById(`opt-${index}-${item.correct}`);
+    correctLabel.classList.add('correct-ans');
+
+    if (selected) {
+      const val = parseInt(selected.value);
+      if (val === item.correct) {
+        mcqScore += 10;
+      } else {
+        document.getElementById(`opt-${index}-${val}`).classList.add('wrong-ans');
+      }
+    }
+  });
+
+  currentModel.written.forEach((_, index) => {
+    document.getElementById(`written-ans-${index}`).classList.add('show');
+  });
+
+  const banner = document.getElementById('scoreBanner');
+  banner.classList.add('show');
+  document.getElementById('scoreText').innerText = `نتيجة قسم الأتمتة: ${mcqScore} / 60`;
+  document.getElementById('scoreSubtext').innerText = `تم إظهار الإجابات النموذجية للأسئلة الكتابية الأربعة (40 درجة) أعلاه لتقييم إجابتك ذاتياً بدقة.`;
+  banner.scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetCurrentExam() {
+  renderExam(currentModel);
+}
+
+function renderFlashcards() {
+  const grid = document.getElementById('flashcardGrid');
+  flashcardsData.forEach(fc => {
+    const card = document.createElement('div');
+    card.className = 'flashcard';
+    card.onclick = () => card.classList.toggle('flipped');
+    card.innerHTML = `
+      <div class="fc-tag">${fc.tag}</div>
+      <div class="fc-front">${fc.front}</div>
+      <div class="fc-back">${fc.back}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function filterSummary() {
+  const term = document.getElementById('summarySearch').value.toLowerCase();
+  document.querySelectorAll('.summary-item').forEach(card => {
+    const text = card.innerText.toLowerCase();
+    card.style.display = text.includes(term) ? 'block' : 'none';
+  });
+}
+
+init();
+</script>
+</body>
+</html>
